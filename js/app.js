@@ -335,4 +335,9 @@
   costruisciMenu();
   carica(location.hash.slice(1));
   requestAnimationFrame(ciclo);
+
+  // service worker: necessario per installare l'app sul telefono
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
