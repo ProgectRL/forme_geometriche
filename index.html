@@ -31,6 +31,8 @@
         <canvas id="tela" aria-label="Disegno della costruzione"></canvas>
       </div>
 
+      <p class="suggerimento">Suggerimento: tocca il disegno per andare avanti, scorri a destra o a sinistra per cambiare passo.</p>
+
       <div class="passo">
         <div class="passo-testa">
           <span id="contatore"></span>
@@ -40,10 +42,10 @@
       </div>
 
       <div class="comandi">
-        <button id="bRicomincia" title="Ricomincia (Home)">⏮ Ricomincia</button>
+        <button id="bRicomincia" title="Ricomincia (Home)">⏮<span class="lungo"> Ricomincia</span></button>
         <button id="bIndietro" title="Passo precedente (freccia sinistra)">◀ Indietro</button>
         <button id="bAvanti" class="primario" title="Passo successivo (freccia destra)">Avanti ▶</button>
-        <button id="bPlay" title="Riproduci tutti i passi (barra spaziatrice)">⏵ Riproduci tutto</button>
+        <button id="bPlay" title="Riproduci tutti i passi (barra spaziatrice)">⏵ Riproduci</button>
         <label class="velocita">Velocità
           <input id="velocita" type="range" min="0.5" max="3" step="0.25" value="1">
         </label>

@@ -225,7 +225,7 @@
     $("testo").innerHTML = passi[idx].t;
     $("bIndietro").disabled = idx === 0;
     $("bAvanti").disabled = idx === passi.length - 1 && !animando;
-    $("bPlay").textContent = auto ? "⏸ Pausa" : "⏵ Riproduci tutto";
+    $("bPlay").textContent = auto ? "⏸ Pausa" : "⏵ Riproduci";
     [...$("puntini").children].forEach((b, i) => {
       b.className = i < idx ? "fatto" : i === idx ? "ora" : "";
     });
@@ -318,6 +318,16 @@
     else if (e.key === "ArrowLeft") { auto = false; vaiA(idx - 1, false); }
     else if (e.key === "Home") { auto = false; vaiA(0); }
     else if (e.key === " ") { e.preventDefault(); $("bPlay").click(); }
+  });
+  // tocco sul disegno: tap = avanti, scorrimento orizzontale = cambia passo
+  let tocco = null;
+  tela.addEventListener("touchstart", (e) => { const p = e.touches[0]; tocco = { x: p.clientX, y: p.clientY }; }, { passive: true });
+  tela.addEventListener("touchend", (e) => {
+    if (!tocco) return;
+    const p = e.changedTouches[0], dx = p.clientX - tocco.x, dy = p.clientY - tocco.y;
+    tocco = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { auto = false; dx < 0 ? avanti() : vaiA(idx - 1, false); }
+    else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) { auto = false; avanti(); }
   });
   window.addEventListener("hashchange", () => carica(location.hash.slice(1)));
   new ResizeObserver(() => { if (passi.length) { aggiornaVista(); disegna(); } }).observe(tela);
