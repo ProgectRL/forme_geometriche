@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riga e compasso · costruzioni geometriche passo passo</title>
+  <meta name="description" content="Impara a costruire con riga e compasso le figure geometriche regolari: triangolo equilatero, quadrato, pentagono, esagono, ottagono, perpendicolari, parallele, bisettrici.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="testata">
+    <div>
+      <h1>Riga e compasso</h1>
+      <p>Le costruzioni geometriche classiche, animate passo passo</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="menu" aria-label="Costruzioni"></nav>
+
+    <main>
+      <label class="menu-mobile">
+        <span>Costruzione:</span>
+        <select id="menuMobile"></select>
+      </label>
+
+      <h2 id="titolo"></h2>
+      <p id="intro" class="intro"></p>
+
+      <div class="tela-box">
+        <canvas id="tela" aria-label="Disegno della costruzione"></canvas>
+      </div>
+
+      <div class="passo">
+        <div class="passo-testa">
+          <span id="contatore"></span>
+          <div id="puntini" class="puntini"></div>
+        </div>
+        <p id="testo"></p>
+      </div>
+
+      <div class="comandi">
+        <button id="bRicomincia" title="Ricomincia (Home)">⏮ Ricomincia</button>
+        <button id="bIndietro" title="Passo precedente (freccia sinistra)">◀ Indietro</button>
+        <button id="bAvanti" class="primario" title="Passo successivo (freccia destra)">Avanti ▶</button>
+        <button id="bPlay" title="Riproduci tutti i passi (barra spaziatrice)">⏵ Riproduci tutto</button>
+        <label class="velocita">Velocità
+          <input id="velocita" type="range" min="0.5" max="3" step="0.25" value="1">
+        </label>
+        <label class="velocita"><input id="strumenti" type="checkbox" checked> Mostra compasso e riga</label>
+      </div>
+
+      <details class="perche">
+        <summary>Perché funziona?</summary>
+        <p id="perche"></p>
+      </details>
+
+      <div class="legenda">
+        <span><i class="l dati"></i>Dati di partenza</span>
+        <span><i class="l arco"></i>Archi di compasso</span>
+        <span><i class="l aux"></i>Linee di costruzione</span>
+        <span><i class="l mis"></i>Misure da riportare</span>
+        <span><i class="l ris"></i>Risultato</span>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Si usano solo una <b>riga non graduata</b> (per tracciare rette) e un <b>compasso</b> (per tracciare circonferenze e riportare distanze), come negli Elementi di Euclide.
+  </footer>
+
+  <script src="js/geometria.js"></script>
+  <script src="js/costruzioni.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
